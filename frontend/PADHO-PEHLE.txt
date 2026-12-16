@@ -1,0 +1,34 @@
+SpareShare frontend V3 (poora project, android folder andar hi hai)
+
+Is folder me sab kuch hai:
+  src, App.tsx, index.js      -> V2 wali saari screens aur features
+  android                     -> NativeBridge, Debian/proot, background hosting, naam SpareShare, naya logo
+  package.json                -> React Native 0.87.1 aur baaki libraries, android folder se match karti hain
+
+Pehli baar chalane ke steps (Windows, PowerShell)
+1. Zip ko kisi chhote path pe unzip karo, jaise C:\dev\SpareShare
+   (lamba path ho to Windows pe C++ build fail ho sakta hai)
+2. Purane project se android\local.properties copy karke is android folder me daal do.
+   Ya khud banao, ek line:  sdk.dir=C\:\\Users\\<tumhara-user>\\AppData\\Local\\Android\\Sdk
+3. cd C:\dev\SpareShare\frontend
+   npm install --legacy-peer-deps
+4. cd android
+   .\gradlew clean
+   .\gradlew assembleDebug
+5. APK milega: android\app\build\outputs\apk\debug\app-debug.apk
+6. Phone me daalo:
+   adb install -r android\app\build\outputs\apk\debug\app-debug.apk
+   "signatures do not match" aaye to pehle phone se purana app uninstall karo.
+
+Debug APK Metro ke bina chale, isliye android\app\build.gradle me debuggableVariants = [] set kiya hai.
+Isse JS bundle APK ke andar hi jata hai. Agar phir bhi app khulte hi "Unable to load script" bole to:
+   cd frontend
+   npx react-native start
+   (dusri window me) adb reverse tcp:8081 tcp:8081
+aur app dobara kholo.
+
+Error aaye to:
+  build fail -> gradle ka poora output bhejo
+  app crash  -> adb logcat -d | findstr /i "AndroidRuntime FATAL ReactNativeJS NativeBridge keepalive"
+
+Ek baat: purana project folder delete mat karna jab tak ye wala chal na jaye.

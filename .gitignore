@@ -1,0 +1,12 @@
+﻿node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+*.log
+
+# Android / large generated assets
+frontend/android/app/debug.keystore
+frontend/android/app/src/main/assets/*.zip
